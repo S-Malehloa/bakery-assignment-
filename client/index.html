@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Crumb Bakery - Order Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.29 14.71c-1.45-1.45-3.34-2.21-5.29-2.21s-3.84.76-5.29 2.21A8.01 8.01 0 0 1 4 12c0-2.21 1.79-4 4-4s4 1.79 4 4v1c0 .55.45 1 1 1s1-.45 1-1V9c0-2.21 1.79-4 4-4 .75 0 1.45.21 2.08.58A7.99 7.99 0 0 1 17.29 16.71z"/>
+            </svg>
+          </div>
+          <h1 class="logo-text">Golden Crumb</h1>
+        </div>
+        
+        <div class="header-controls">
+          <div class="search-wrapper">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="globalSearch" placeholder="Search orders, customers..." class="search-field">
+          </div>
+          
+          <button class="theme-toggle" id="themeToggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-layout">
+      <!-- Side Navigation -->
+      <nav class="side-nav">
+        <div class="nav-menu">
+          <a href="#" class="nav-item active" data-view="overview">
+            <div class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </div>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          
+          <a href="#" class="nav-item" data-view="orders">
+            <div class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+              </svg>
+            </div>
+            <span class="nav-label">All Orders</span>
+          </a>
+          
+        </div>
+      </nav>
+
+      <!-- Content Area -->
+      <main class="content-panel">
+        <!-- Dashboard View -->
+        <section id="overview" class="view-panel active">
+          <div class="panel-header">
+            <div class="header-info">
+              <h2>Dashboard Overview</h2>
+              <p>Monitor your bakery orders and performance</p>
+            </div>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon pending">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12,6 12,12 16,14"/>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <h3>Pending Orders</h3>
+                <div class="stat-value" id="pendingMetric">0</div>
+                <div class="stat-change">+0 from yesterday</div>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon completed">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22,4 12,14.01 9,11.01"/>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <h3>Completed</h3>
+                <div class="stat-value" id="completedMetric">0</div>
+                <div class="stat-change">+0 from yesterday</div>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon total">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.35 2.35A2 2 0 0 0 6 18h12M7 13v6a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-6"/>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <h3>Total Orders</h3>
+                <div class="stat-value" id="totalMetric">0</div>
+                <div class="stat-change">All time</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-container">
+            <div class="section-header">
+              <h3>Create a New Order</h3>
+              <p>Quickly add a new order to the system.</p>
+            </div>
+            <div class="form-panel">
+              <form id="orderForm" class="order-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="customerName">Customer Name *</label>
+                    <input type="text" id="customerName" required placeholder="Enter customer name">
+                  </div>
+                  <div class="form-group">
+                    <label for="product">Product Ordered *</label>
+                    <input type="text" id="product" required placeholder="e.g., Chocolate Cake">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="quantity">Quantity *</label>
+                    <input type="number" id="quantity" required min="1" value="1" placeholder="1">
+                  </div>
+                  <div class="form-group">
+                    <label for="orderDate">Order Date *</label>
+                    <input type="date" id="orderDate" required>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <input type="hidden" id="orderId">
+                  <input type="hidden" id="status" value="Pending">
+                  <button type="button" class="action-button secondary" onclick="resetForm()">Reset</button>
+                  <button type="submit" class="action-button primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Add Order
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="dashboard-columns">
+            <div class="chart-section">
+              <div class="section-header">
+                <h3>Weekly Orders</h3>
+              </div>
+              <div class="chart-container">
+                <canvas id="ordersChart"></canvas>
+              </div>
+            </div>
+            <div class="activity-section">
+              <div class="section-header">
+                <h3>Recent Activity</h3>
+                <button class="view-all" onclick="switchView('orders')">View All</button>
+              </div>
+              <div class="activity-timeline" id="recentActivity">
+                <!-- Recent orders will be populated here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Orders View -->
+        <section id="orders" class="view-panel">
+          <div class="panel-header">
+            <div class="header-info">
+              <h2>Order Management</h2>
+              <p>Manage and track all bakery orders</p>
+            </div>
+            <div class="header-actions">
+              <select id="statusFilter" class="filter-dropdown">
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            <button class="action-button primary" onclick="switchView('overview')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Add Order
+              </button>
+            </div>
+          </div>
+          
+          <div class="orders-grid" id="ordersContainer">
+            <!-- Orders will be populated here -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notificationContainer" class="notification-container"></div>
+  </div>
+
+<script src="app.js" ></script>
+</body>
+</html>

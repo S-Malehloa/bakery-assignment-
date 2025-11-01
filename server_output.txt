@@ -1,0 +1,55 @@
+
+> golden-crumb-bakery-server@2.0.0 start
+> node server.js
+
+Server running on http://localhost:3000
+Database initialization error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7) {
+  code: 'ECONNREFUSED',
+  fatal: true,
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:3306
+        at createConnectionError (node:net:1678:14)
+        at afterConnectMultiple (node:net:1708:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3306
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:3306
+        at createConnectionError (node:net:1678:14)
+        at afterConnectMultiple (node:net:1708:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3306
+    }
+  ]
+}
+node:events:496
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Can't add new command when connection is in closed state
+    at Connection._addCommandClosedState (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:159:17)
+    at Connection.end (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:906:26)
+    at Query.onResult (C:\Users\user\Downloads\stack bakery\full stack bakery\server\config\database.js:39:18)
+    at Connection._notifyError (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:239:17)
+    at Connection._handleFatalError (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:178:10)
+    at Connection._handleNetworkError (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:191:10)
+    at Socket.emit (node:events:518:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Emitted 'error' event on Connection instance at:
+    at Connection._addCommandClosedState (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:166:12)
+    at Connection.end (C:\Users\user\Downloads\stack bakery\full stack bakery\server\node_modules\mysql2\lib\base\connection.js:906:26)
+    [... lines matching original stack trace ...]
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  fatal: true
+}
+
+Node.js v22.18.0
